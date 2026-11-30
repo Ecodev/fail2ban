@@ -1,7 +1,7 @@
 # DO NOT EDIT - This file is being maintained by Chef Infra
 
 [<%= @name %>]
-enabled = true
+enabled = <%= @enabled %>
 <% if @protocol -%>
 protocol = <%= @protocol %>
 <% end -%>
@@ -20,4 +20,43 @@ ignoreip = <%= @ignoreips.sort.join(" ") %>
 <% end -%>
 <% if @bantime -%>
 bantime = <%= @bantime %>
+<% end -%>
+<% if @backend -%>
+backend = <%= @backend %>
+<% end -%>
+<% if @maxmatches -%>
+maxmatches = <%= @maxmatches %>
+<% end -%>
+<% if @findtime -%>
+findtime = <%= @findtime %>
+<% end -%>
+<% if @bantime_increment -%>
+bantime.increment = <%= @bantime_increment %>
+<% end -%>
+<% if @bantime_factor -%>
+bantime.factor = <%= @bantime_factor %>
+<% end -%>
+<% if @bantime_formula -%>
+bantime.formula = <%= @bantime_formula %>
+<% end -%>
+<% if @bantime_multipliers -%>
+bantime.multipliers = <%= @bantime_multipliers %>
+<% end -%>
+<% if @bantime_maxtime -%>
+bantime.maxtime = <%= @bantime_maxtime %>
+<% end -%>
+<% if @bantime_rndtime -%>
+bantime.rndtime = <%= @bantime_rndtime %>
+<% end -%>
+<% if @bantime_overalljails -%>
+bantime.overalljails = <%= @bantime_overalljails %>
+<% end -%>
+<% if @ignorecommand -%>
+ignorecommand = <%= @ignorecommand %>
+<% end -%>
+<% if @ignoreself -%>
+ignoreself = <%= @ignoreself %>
+<% end -%>
+<% if @logencoding -%>
+logencoding = <%= @logencoding %>
 <% end -%>

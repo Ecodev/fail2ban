@@ -15,6 +15,20 @@ property :priority, [String, Integer], default: '50'
 property :protocol, String
 property :source, String, default: 'jail.erb'
 property :service_resource, String, default: 'fail2ban_service[default]'
+property :enabled, [true, false], default: true
+property :backend, String
+property :maxmatches, Integer
+property :findtime, [Integer, String]
+property :bantime_increment, [true, false]
+property :bantime_factor, Integer
+property :bantime_formula, String
+property :bantime_multipliers, Integer
+property :bantime_maxtime, String
+property :bantime_rndtime, String
+property :bantime_overalljails, [true, false],
+property :ignorecommand, String
+property :ignoreself, [true, false],
+property :logencoding, String
 
 action :create do
   template "/etc/fail2ban/jail.d/#{new_resource.priority}-#{new_resource.jail}.conf" do
